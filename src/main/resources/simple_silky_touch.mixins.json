@@ -6,7 +6,6 @@
   "mixins": [
     "BlockStateBaseAccessor",
     "BaseSpawnerAccessor",
-    "BlocksMixin",
     "BlockItemMixin",
     "CandleCakeBlockAccessor"
   ],
