@@ -10,7 +10,7 @@ A server-side Fabric mod for Minecraft Java Edition 26.3 that consolidates drop-
 - Java: 25
 - Fabric Loom: 1.17 / Gradle 9.6
 
-The mod has no runtime dependency beyond Fabric Loader and Fabric API.
+The mod requires Fabric Loader and Fabric API. Mod Menu is an optional client-side integration used to expose the feature settings screen.
 
 ## Features
 
@@ -22,6 +22,12 @@ The mod has no runtime dependency beyond Fabric Loader and Fabric API.
 - Vault state, including ominous state and block-entity data, is preserved in the mined block item.
 - Cakes preserve their bite count; candle cakes drop the candle separately.
 - Reinforced deepslate, vaults and trial spawners use the requested hardness values.
+
+## Feature settings
+
+Install Mod Menu 21.0.3 for Minecraft 26.3 to open the Simple Silky Touch settings from the Mods screen. Every custom harvesting feature has an independent ON/OFF switch, and changes are saved immediately to `config/simple_silky_touch.properties`. The file is created with all features enabled on first launch.
+
+The toggles control this mod's custom harvesting hooks and its mutable block hardness/tool-property overrides. The resource tag and loot-table data shipped by the mod remains installed while the mod is loaded.
 
 ## Build
 
