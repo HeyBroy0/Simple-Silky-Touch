@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "simple_silky_touch",
+  "version": "${version}",
+  "name": "Simple Silky Touch",
+  "description": "Consolidated Silk Touch, tool-gated harvest, spawner egg, vault, cake and block-drop behavior.",
+  "authors": ["HeyBroy0"],
+  "contact": {
+    "sources": "https://github.com/HeyBroy0/Simple-Silky-Touch",
+    "issues": "https://github.com/HeyBroy0/Simple-Silky-Touch/issues"
+  },
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.heybroy.simplesilkytouch.SimpleSilkyTouch"
+    ]
+  },
+  "mixins": [
+    "simple_silky_touch.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
