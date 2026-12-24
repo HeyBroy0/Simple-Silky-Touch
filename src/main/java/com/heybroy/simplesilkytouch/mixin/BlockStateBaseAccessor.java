@@ -7,6 +7,12 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 @Mixin(BlockBehaviour.BlockStateBase.class)
 public interface BlockStateBaseAccessor {
+    @Accessor("destroySpeed")
+    float simpleSilkyTouch$getDestroySpeed();
+
+    @Accessor("requiresCorrectToolForDrops")
+    boolean simpleSilkyTouch$requiresCorrectToolForDrops();
+
     @Mutable
     @Accessor("destroySpeed")
     void simpleSilkyTouch$setDestroySpeed(float hardness);
