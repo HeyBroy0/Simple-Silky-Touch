@@ -1,6 +1,8 @@
 package com.heybroy.simplesilkytouch;
 
 public enum ModFeature {
+    HARVEST_RULES_MODULE("module.harvest_rules", "Built-in harvest rules module"),
+    SPAWNER_EGG_MODULE("module.spawner_egg_interactions", "Spawner egg interaction module"),
     SPAWNERS("spawners", "Spawner and trial spawner handling"),
     VAULTS("vaults", "Vault harvesting and state preservation"),
     BUDDING_AMETHYST("budding_amethyst", "Budding amethyst Silk Touch harvesting"),
