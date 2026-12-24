@@ -23,6 +23,13 @@ public abstract class BlocksMixin {
         configureNoPreferredTool(Blocks.INFESTED_CRACKED_STONE_BRICKS);
         configureNoPreferredTool(Blocks.INFESTED_CHISELED_STONE_BRICKS);
         configureNoPreferredTool(Blocks.INFESTED_DEEPSLATE);
+        setDestroySpeed(Blocks.INFESTED_STONE, 2.0F);
+    }
+
+    private static void setDestroySpeed(Block block, float hardness) {
+        for (BlockState state : block.getStateDefinition().getPossibleStates()) {
+            ((BlockStateBaseAccessor) state).simpleSilkyTouch$setDestroySpeed(hardness);
+        }
     }
 
     private static void configureNoPreferredTool(Block block) {

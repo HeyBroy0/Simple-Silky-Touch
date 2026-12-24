@@ -33,7 +33,6 @@ jobs:
         shell: bash
         run: |
           mkdir -p run build
-          mkdir -p run
           printf 'eula=true\n' > run/eula.txt
           printf 'motd=Simple Silky Touch CI smoke test\n' > run/server.properties
           set +e

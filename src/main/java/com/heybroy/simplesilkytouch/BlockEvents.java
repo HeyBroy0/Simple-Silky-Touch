@@ -77,7 +77,7 @@ public final class BlockEvents {
             }
 
             ItemStack spawnerItem = new ItemStack(block);
-            ItemStack egg = makeSpawnEgg(currentMobData(blockEntity, level, pos));
+            ItemStack egg = makeSpawnEgg(currentMobData(blockEntity, level));
             if (!egg.isEmpty()) {
                 return breakAndDrop(level, player, pos, state, tool, spawnerItem, egg);
             }
@@ -218,7 +218,7 @@ public final class BlockEvents {
             return InteractionResult.PASS;
         }
 
-        ItemStack oldEgg = makeSpawnEgg(currentMobData(blockEntity, level, pos));
+        ItemStack oldEgg = makeSpawnEgg(currentMobData(blockEntity, level));
         if (!oldEgg.isEmpty()) {
             spawnItem(level, pos, oldEgg);
         }
@@ -298,7 +298,7 @@ public final class BlockEvents {
         return null;
     }
 
-    private static TypedEntityData<EntityType<?>> currentMobData(BlockEntity blockEntity, Level level, BlockPos pos) {
+    private static TypedEntityData<EntityType<?>> currentMobData(BlockEntity blockEntity, Level level) {
         if (blockEntity instanceof SpawnerBlockEntity spawner) {
             SpawnData spawnData = ((BaseSpawnerAccessor) spawner.getSpawner()).simpleSilkyTouch$getNextSpawnData();
             return spawnData == null ? null : entityDataFromSpawnData(spawnData, level);
