@@ -27,7 +27,9 @@ public final class FeatureConfigScreen extends Screen {
         int gap = 8;
         int totalWidth = columnWidth * 2 + gap;
         int left = (width - totalWidth) / 2;
-        int top = Math.max(54, (height - 7 * 25 - 42) / 2);
+        int rows = (features.length + 1) / 2;
+        int contentHeight = rows * 25;
+        int top = Math.max(54, (height - contentHeight - 44) / 2);
 
         for (int index = 0; index < features.length; index++) {
             ModFeature feature = features[index];
