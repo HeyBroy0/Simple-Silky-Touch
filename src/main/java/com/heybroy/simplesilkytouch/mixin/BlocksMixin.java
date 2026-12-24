@@ -15,6 +15,20 @@ public abstract class BlocksMixin {
         configure(Blocks.REINFORCED_DEEPSLATE, 80.0F);
         configure(Blocks.TRIAL_SPAWNER, 65.0F);
         configure(Blocks.VAULT, 65.0F);
+
+        configureNoPreferredTool(Blocks.INFESTED_STONE);
+        configureNoPreferredTool(Blocks.INFESTED_COBBLESTONE);
+        configureNoPreferredTool(Blocks.INFESTED_STONE_BRICKS);
+        configureNoPreferredTool(Blocks.INFESTED_MOSSY_STONE_BRICKS);
+        configureNoPreferredTool(Blocks.INFESTED_CRACKED_STONE_BRICKS);
+        configureNoPreferredTool(Blocks.INFESTED_CHISELED_STONE_BRICKS);
+        configureNoPreferredTool(Blocks.INFESTED_DEEPSLATE);
+    }
+
+    private static void configureNoPreferredTool(Block block) {
+        for (BlockState state : block.getStateDefinition().getPossibleStates()) {
+            ((BlockStateBaseAccessor) state).simpleSilkyTouch$setRequiresCorrectToolForDrops(false);
+        }
     }
 
     private static void configure(Block block, float hardness) {

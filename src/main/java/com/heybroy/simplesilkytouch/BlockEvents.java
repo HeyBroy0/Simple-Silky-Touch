@@ -323,7 +323,8 @@ public final class BlockEvents {
         CompoundTag tag = spawnData.entityToSpawn().copy();
         stripTransientSpawnFields(tag);
         ValueInput input = TagValueInput.create(new ProblemReporter.Collector(), level.registryAccess(), tag);
-        return EntityType.by(input).map(type -> TypedEntityData.of(type, tag)).orElse(null);
+        EntityType<?> entityType = EntityType.by(input).orElse(null);
+        return entityType == null ? null : TypedEntityData.<EntityType<?>>of(entityType, tag);
     }
 
     private static TypedEntityData<EntityType<?>> sanitizeSpawnEggData(TypedEntityData<EntityType<?>> data) {
