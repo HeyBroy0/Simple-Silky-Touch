@@ -1,5 +1,6 @@
 package com.heybroy.simplesilkytouch;
 
+import com.heybroy.simplesilkytouch.mixin.BaseSpawnerAccessor;
 import com.heybroy.simplesilkytouch.mixin.CandleCakeBlockAccessor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -22,6 +23,7 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.SpawnData;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CakeBlock;
@@ -39,7 +41,8 @@ import net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerStateData
 import net.minecraft.world.level.block.entity.vault.VaultBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
-import net.minecraft.world.level.storage.TagValueOutput;
+import net.minecraft.world.level.storage.TagValueInput;
+import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.phys.BlockHitResult;
 
 import java.util.Optional;
@@ -124,7 +127,7 @@ public final class BlockEvents {
         Block infestedHost = infestedHost(block);
         if (infestedHost != null) {
             if (silkTouch) {
-                return breakAndDrop(level, player, pos, state, tool, new ItemStack(infestedHost));
+                return breakAndDrop(level, player, pos, state, tool, new ItemStack(block));
             }
             // Let vanilla release the silverfish; add the ordinary host block drop here.
             spawnItem(level, pos, new ItemStack(infestedHost));
@@ -222,8 +225,16 @@ public final class BlockEvents {
 
         if (blockEntity instanceof SpawnerBlockEntity spawner) {
             spawner.setEntityData(replacement, level.getRandom());
+            BaseSpawnerAccessor spawnerAccessor = (BaseSpawnerAccessor) spawner.getSpawner();
+            spawnerAccessor.simpleSilkyTouch$setDisplayEntity(null);
+            spawner.setChanged();
+            BlockState currentState = level.getBlockState(pos);
+            level.sendBlockUpdated(pos, currentState, currentState, 3);
         } else if (blockEntity instanceof TrialSpawnerBlockEntity trialBlockEntity) {
             trialBlockEntity.setEntityData(replacement, level.getRandom());
+            trialBlockEntity.setChanged();
+            BlockState currentState = level.getBlockState(pos);
+            level.sendBlockUpdated(pos, currentState, currentState, 3);
             TrialSpawner trial = trialBlockEntity.getTrialSpawner();
             TrialSpawnerStateData.Packed before = trial.getStateData().pack();
             TrialSpawnerStateData.Packed cooldown = new TrialSpawnerStateData.Packed(
@@ -288,26 +299,52 @@ public final class BlockEvents {
     }
 
     private static TypedEntityData<EntityType<?>> currentMobData(BlockEntity blockEntity, Level level, BlockPos pos) {
-        Entity display = null;
         if (blockEntity instanceof SpawnerBlockEntity spawner) {
-            display = spawner.getSpawner().getOrCreateDisplayEntity(level, pos);
-        } else if (blockEntity instanceof TrialSpawnerBlockEntity trialBlockEntity) {
-            TrialSpawner trial = trialBlockEntity.getTrialSpawner();
-            display = trial.getStateData().getOrCreateDisplayEntity(trial, level, trialBlockEntity.getState());
+            SpawnData spawnData = ((BaseSpawnerAccessor) spawner.getSpawner()).simpleSilkyTouch$getNextSpawnData();
+            return spawnData == null ? null : entityDataFromSpawnData(spawnData, level);
         }
-        return display == null ? null : saveEntityData(display, level);
+
+        if (blockEntity instanceof TrialSpawnerBlockEntity trialBlockEntity) {
+            TrialSpawner trial = trialBlockEntity.getTrialSpawner();
+            Optional<SpawnData> spawnData = trial.getStateData().pack().nextSpawnData();
+            if (spawnData.isPresent()) {
+                return entityDataFromSpawnData(spawnData.get(), level);
+            }
+
+            // An untouched trial spawner may still be showing its configured default mob.
+            Entity preview = trial.getStateData().getOrCreateDisplayEntity(trial, level, trialBlockEntity.getState());
+            return preview == null ? null : TypedEntityData.of(preview.getType(), new CompoundTag());
+        }
+
+        return null;
     }
 
-    private static TypedEntityData<EntityType<?>> saveEntityData(Entity entity, Level level) {
-        TagValueOutput output = TagValueOutput.createWithContext(new ProblemReporter.Collector(), level.registryAccess());
-        entity.saveWithoutId(output);
-        return TypedEntityData.of(entity.getType(), output.buildResult());
+    private static TypedEntityData<EntityType<?>> entityDataFromSpawnData(SpawnData spawnData, Level level) {
+        CompoundTag tag = spawnData.entityToSpawn().copy();
+        stripTransientSpawnFields(tag);
+        ValueInput input = TagValueInput.create(new ProblemReporter.Collector(), level.registryAccess(), tag);
+        return EntityType.by(input).map(type -> TypedEntityData.of(type, tag)).orElse(null);
+    }
+
+    private static TypedEntityData<EntityType<?>> sanitizeSpawnEggData(TypedEntityData<EntityType<?>> data) {
+        CompoundTag tag = data.copyTagWithoutId();
+        stripTransientSpawnFields(tag);
+        return TypedEntityData.of(data.type(), tag);
+    }
+
+    private static void stripTransientSpawnFields(CompoundTag tag) {
+        tag.remove("Pos");
+        tag.remove("Motion");
+        tag.remove("Rotation");
+        tag.remove("UUID");
+        tag.remove("UUIDMost");
+        tag.remove("UUIDLeast");
     }
 
     private static TypedEntityData<EntityType<?>> spawnEggData(ItemStack egg) {
         TypedEntityData<EntityType<?>> stored = egg.get(net.minecraft.core.component.DataComponents.ENTITY_DATA);
         if (stored != null) {
-            return stored;
+            return sanitizeSpawnEggData(stored);
         }
         EntityType<?> type = SpawnEggItem.getType(egg);
         return type == null ? null : TypedEntityData.of(type, new CompoundTag());
