@@ -29,6 +29,14 @@ Install Mod Menu 21.0.3 for Minecraft 26.3 to open the Simple Silky Touch settin
 
 The toggles control this mod's custom harvesting hooks and its mutable block hardness/tool-property overrides. The resource tag and loot-table data shipped by the mod remains installed while the mod is loaded.
 
+## Modular feature API
+
+The harvesting callbacks are dispatched through `FeatureModuleRegistry`. A module implements `FeatureModule`, supplies a stable lower-case id, and may handle block-break or block-use events. Register additional modules from another mod's initializer with `FeatureModuleRegistry.register(new YourModule())`. Returning `null` from `beforeBlockBreak` means that module did not handle the block; returning `true` allows vanilla processing, while `false` cancels it.
+
+Each registered module gets an independent enable switch. The registry persists new module defaults automatically in `config/simple_silky_touch.properties`. The file is created on first launch with the built-in defaults, and newly registered module keys are added without overwriting existing settings. The Mod Menu screen also exposes the built-in module switches and the individual harvest feature switches.
+
+The built-in implementation is split into a harvest-rules module and a spawner-egg interaction module. Shared drop, entity-data, and block-state operations live in `HarvestSupport`.
+
 ## Build
 
 Install JDK 25 and Gradle 9.6, then run:
