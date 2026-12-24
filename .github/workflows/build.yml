@@ -33,8 +33,9 @@ jobs:
         shell: bash
         run: |
           mkdir -p run build
-          printf 'eula=true\n' > eula.txt
-          printf 'motd=Simple Silky Touch CI smoke test\n' > server.properties
+          mkdir -p run
+          printf 'eula=true\n' > run/eula.txt
+          printf 'motd=Simple Silky Touch CI smoke test\n' > run/server.properties
           set +e
           timeout --signal=INT --kill-after=10s 90s gradle --no-daemon runServer 2>&1 | tee build/server-smoke.log
           status=${PIPESTATUS[0]}
