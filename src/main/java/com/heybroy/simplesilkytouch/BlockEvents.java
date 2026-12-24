@@ -68,7 +68,7 @@ public final class BlockEvents {
         Block block = state.getBlock();
 
         // Store mob data on the additional egg, never on the dropped spawner block item.
-        if (state.is(Blocks.SPAWNER) || state.is(Blocks.TRIAL_SPAWNER)) {
+        if (FeatureConfig.isEnabled(ModFeature.SPAWNERS) && (state.is(Blocks.SPAWNER) || state.is(Blocks.TRIAL_SPAWNER))) {
             if (!silkTouch || !pickaxe) {
                 return true;
             }
@@ -85,7 +85,7 @@ public final class BlockEvents {
         }
 
         // The vault's server-side data includes its one-use / reward-claim state.
-        if (state.is(Blocks.VAULT)) {
+        if (FeatureConfig.isEnabled(ModFeature.VAULTS) && state.is(Blocks.VAULT)) {
             if (!silkTouch || !pickaxe) {
                 return true;
             }
@@ -105,26 +105,26 @@ public final class BlockEvents {
             return breakAndDrop(level, player, pos, state, tool, vaultItem);
         }
 
-        if (block == Blocks.BUDDING_AMETHYST) {
+        if (FeatureConfig.isEnabled(ModFeature.BUDDING_AMETHYST) && block == Blocks.BUDDING_AMETHYST) {
             if (silkTouch && pickaxe) {
                 return breakAndDrop(level, player, pos, state, tool, new ItemStack(block));
             }
             return true;
         }
 
-        if ((block == Blocks.FARMLAND || block == Blocks.DIRT_PATH) && silkTouch) {
+        if (FeatureConfig.isEnabled(ModFeature.FARMLAND_PATHS) && (block == Blocks.FARMLAND || block == Blocks.DIRT_PATH) && silkTouch) {
             return breakAndDrop(level, player, pos, state, tool, new ItemStack(block));
         }
 
         // Suspicious blocks always normalize to their ordinary block, with or without Silk Touch.
-        if (block == Blocks.SUSPICIOUS_SAND) {
+        if (FeatureConfig.isEnabled(ModFeature.SUSPICIOUS_BLOCKS) && block == Blocks.SUSPICIOUS_SAND) {
             return breakAndDrop(level, player, pos, state, tool, new ItemStack(Blocks.SAND));
         }
-        if (block == Blocks.SUSPICIOUS_GRAVEL) {
+        if (FeatureConfig.isEnabled(ModFeature.SUSPICIOUS_BLOCKS) && block == Blocks.SUSPICIOUS_GRAVEL) {
             return breakAndDrop(level, player, pos, state, tool, new ItemStack(Blocks.GRAVEL));
         }
 
-        Block infestedHost = infestedHost(block);
+        Block infestedHost = FeatureConfig.isEnabled(ModFeature.INFESTED_BLOCKS) ? infestedHost(block) : null;
         if (infestedHost != null) {
             if (silkTouch) {
                 return breakAndDrop(level, player, pos, state, tool, new ItemStack(block));
@@ -134,10 +134,10 @@ public final class BlockEvents {
             return true;
         }
 
-        if (block instanceof CakeBlock) {
+        if (FeatureConfig.isEnabled(ModFeature.CAKES) && block instanceof CakeBlock) {
             return breakAndDrop(level, player, pos, state, tool, cakeItem(Blocks.CAKE, state.getValue(CakeBlock.BITES)));
         }
-        if (block instanceof CandleCakeBlock candleCake) {
+        if (FeatureConfig.isEnabled(ModFeature.CAKES) && block instanceof CandleCakeBlock candleCake) {
             ItemStack cakeItem = cakeItem(Blocks.CAKE, 0);
             CandleBlock candle = ((CandleCakeBlockAccessor) candleCake).simpleSilkyTouch$getCandleBlock();
             if (candle != null) {
@@ -146,14 +146,14 @@ public final class BlockEvents {
             return breakAndDrop(level, player, pos, state, tool, cakeItem);
         }
 
-        if (block == Blocks.LEAF_LITTER) {
+        if (FeatureConfig.isEnabled(ModFeature.LEAF_LITTER) && block == Blocks.LEAF_LITTER) {
             if (shovel || shears || silkTouch) {
                 return true;
             }
             return breakWithoutDrops(level, player, pos, state, tool);
         }
 
-        if (isFlower(block)) {
+        if (FeatureConfig.isEnabled(ModFeature.FLOWERS) && isFlower(block)) {
             if (shovel || shears || silkTouch) {
                 return true;
             }
@@ -166,28 +166,28 @@ public final class BlockEvents {
             return breakWithoutDrops(level, player, pos, state, tool);
         }
 
-        if (block == Blocks.LARGE_FERN || block == Blocks.TALL_GRASS || block == Blocks.VINE) {
+        if (FeatureConfig.isEnabled(ModFeature.TALL_FOLIAGE) && (block == Blocks.LARGE_FERN || block == Blocks.TALL_GRASS || block == Blocks.VINE)) {
             if (shears || silkTouch) {
                 return breakAndDrop(level, player, pos, state, tool, new ItemStack(block));
             }
             return true;
         }
 
-        if (block == Blocks.CRIMSON_ROOTS || block == Blocks.WARPED_ROOTS || block == Blocks.NETHER_SPROUTS) {
+        if (FeatureConfig.isEnabled(ModFeature.NETHER_ROOTS) && (block == Blocks.CRIMSON_ROOTS || block == Blocks.WARPED_ROOTS || block == Blocks.NETHER_SPROUTS)) {
             if (hoe || shears || silkTouch) {
                 return true;
             }
             return breakWithoutDrops(level, player, pos, state, tool);
         }
 
-        if (block == Blocks.SNOW) {
+        if (FeatureConfig.isEnabled(ModFeature.SNOW) && block == Blocks.SNOW) {
             if (shovel || silkTouch) {
                 return breakAndDrop(level, player, pos, state, tool, new ItemStack(Blocks.SNOW));
             }
             return breakAndDrop(level, player, pos, state, tool, new ItemStack(Items.SNOWBALL));
         }
 
-        if (block == Blocks.CHORUS_PLANT || block == Blocks.CHORUS_FLOWER) {
+        if (FeatureConfig.isEnabled(ModFeature.CHORUS_BLOCKS) && (block == Blocks.CHORUS_PLANT || block == Blocks.CHORUS_FLOWER)) {
             if (silkTouch) {
                 return breakAndDrop(level, player, pos, state, tool, new ItemStack(block));
             }
@@ -198,7 +198,7 @@ public final class BlockEvents {
     }
 
     public static InteractionResult useBlock(Player player, Level level, InteractionHand hand, BlockHitResult hit) {
-        if (level.isClientSide()) {
+        if (level.isClientSide() || !FeatureConfig.isEnabled(ModFeature.SPAWNERS)) {
             return InteractionResult.PASS;
         }
 
