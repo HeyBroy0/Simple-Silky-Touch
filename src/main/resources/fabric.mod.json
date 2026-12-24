@@ -14,11 +14,17 @@
   "entrypoints": {
     "main": [
       "com.heybroy.simplesilkytouch.SimpleSilkyTouch"
+    ],
+    "modmenu": [
+      "com.heybroy.simplesilkytouch.SimpleSilkyTouchModMenu"
     ]
   },
   "mixins": [
     "simple_silky_touch.mixins.json"
   ],
+  "suggests": {
+    "modmenu": "*"
+  },
   "depends": {
     "fabricloader": ">=0.19.5",
     "minecraft": "26.3",
