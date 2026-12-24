@@ -7,6 +7,6 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 @Mixin(CandleCakeBlock.class)
 public interface CandleCakeBlockAccessor {
-    @Accessor("candle")
+    @Accessor("candleBlock")
     CandleBlock simpleSilkyTouch$getCandleBlock();
 }
