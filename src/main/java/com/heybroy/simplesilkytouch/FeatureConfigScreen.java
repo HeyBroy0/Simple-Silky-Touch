@@ -1,7 +1,7 @@
 package com.heybroy.simplesilkytouch;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -27,7 +27,9 @@ public final class FeatureConfigScreen extends Screen {
         int gap = 8;
         int totalWidth = columnWidth * 2 + gap;
         int left = (width - totalWidth) / 2;
-        int top = Math.max(54, (height - 7 * 25 - 42) / 2);
+        int rows = (features.length + 1) / 2;
+        int contentHeight = rows * 25;
+        int top = Math.max(54, (height - contentHeight - 44) / 2);
 
         for (int index = 0; index < features.length; index++) {
             ModFeature feature = features[index];
@@ -61,20 +63,20 @@ public final class FeatureConfigScreen extends Screen {
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        super.render(graphics, mouseX, mouseY, partialTick);
-        graphics.drawCenteredString(font, title, width / 2, 20, 0xFFFFFF);
-        graphics.drawCenteredString(
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        graphics.centeredText(font, title, width / 2, 20, -1);
+        graphics.centeredText(
             font,
             Component.literal("Changes are saved immediately."),
             width / 2,
             38,
-            0xA0A0A0
+            0xFFA0A0A0
         );
     }
 
     @Override
     public void onClose() {
-        Minecraft.getInstance().setScreen(parent);
+        Minecraft.getInstance().gui.setScreen(parent);
     }
 }
