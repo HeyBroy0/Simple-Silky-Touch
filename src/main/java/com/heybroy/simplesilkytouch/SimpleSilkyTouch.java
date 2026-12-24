@@ -13,9 +13,10 @@ public final class SimpleSilkyTouch implements ModInitializer {
     @Override
     public void onInitialize() {
         FeatureConfig.load();
+        FeatureModuleRegistry.registerBuiltIns();
         BlockOverrides.apply();
         PlayerBlockBreakEvents.BEFORE.register(BlockEvents::beforeBlockBreak);
         UseBlockCallback.EVENT.register(BlockEvents::useBlock);
-        LOGGER.info("Simple Silky Touch initialized.");
+        LOGGER.info("Simple Silky Touch initialized with {} feature modules.", FeatureModuleRegistry.modules().size());
     }
 }
