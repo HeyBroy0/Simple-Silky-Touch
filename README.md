@@ -15,7 +15,7 @@ The mod has no runtime dependency beyond Fabric Loader and Fabric API.
 ## Features
 
 - Silk Touch harvesting for budding amethyst, farmland, dirt paths, infested blocks, spawners, vaults, chorus blocks and more.
-- Infested blocks have no preferred tool; Infested Stone has a hardness of 2.0.
+- All infested blocks have no preferred tool and a hardness of 1.25.
 - Tool-aware drops for leaf litter, flowers, roots, vines, tall grass and snow layers.
 - Spawner mob data stored on the additional spawn egg rather than the spawner item. Applying an egg to an existing spawner returns the previous egg.
 - Trial spawners enter their two-minute cooldown after an egg is applied.

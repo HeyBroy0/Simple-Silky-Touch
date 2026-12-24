@@ -16,25 +16,20 @@ public abstract class BlocksMixin {
         configure(Blocks.TRIAL_SPAWNER, 65.0F);
         configure(Blocks.VAULT, 65.0F);
 
-        configureNoPreferredTool(Blocks.INFESTED_STONE);
-        configureNoPreferredTool(Blocks.INFESTED_COBBLESTONE);
-        configureNoPreferredTool(Blocks.INFESTED_STONE_BRICKS);
-        configureNoPreferredTool(Blocks.INFESTED_MOSSY_STONE_BRICKS);
-        configureNoPreferredTool(Blocks.INFESTED_CRACKED_STONE_BRICKS);
-        configureNoPreferredTool(Blocks.INFESTED_CHISELED_STONE_BRICKS);
-        configureNoPreferredTool(Blocks.INFESTED_DEEPSLATE);
-        setDestroySpeed(Blocks.INFESTED_STONE, 2.0F);
+        configureInfestedBlock(Blocks.INFESTED_STONE, 1.25F);
+        configureInfestedBlock(Blocks.INFESTED_COBBLESTONE, 1.25F);
+        configureInfestedBlock(Blocks.INFESTED_STONE_BRICKS, 1.25F);
+        configureInfestedBlock(Blocks.INFESTED_MOSSY_STONE_BRICKS, 1.25F);
+        configureInfestedBlock(Blocks.INFESTED_CRACKED_STONE_BRICKS, 1.25F);
+        configureInfestedBlock(Blocks.INFESTED_CHISELED_STONE_BRICKS, 1.25F);
+        configureInfestedBlock(Blocks.INFESTED_DEEPSLATE, 1.25F);
     }
 
-    private static void setDestroySpeed(Block block, float hardness) {
+    private static void configureInfestedBlock(Block block, float hardness) {
         for (BlockState state : block.getStateDefinition().getPossibleStates()) {
-            ((BlockStateBaseAccessor) state).simpleSilkyTouch$setDestroySpeed(hardness);
-        }
-    }
-
-    private static void configureNoPreferredTool(Block block) {
-        for (BlockState state : block.getStateDefinition().getPossibleStates()) {
-            ((BlockStateBaseAccessor) state).simpleSilkyTouch$setRequiresCorrectToolForDrops(false);
+            BlockStateBaseAccessor accessor = (BlockStateBaseAccessor) state;
+            accessor.simpleSilkyTouch$setDestroySpeed(hardness);
+            accessor.simpleSilkyTouch$setRequiresCorrectToolForDrops(false);
         }
     }
 
