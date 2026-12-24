@@ -27,7 +27,7 @@ The mod requires Fabric Loader and Fabric API. Mod Menu is an optional client-si
 
 Install Mod Menu 21.0.3 for Minecraft 26.3 to open the Simple Silky Touch settings from the Mods screen. Every custom harvesting feature has an independent ON/OFF switch, and changes are saved immediately to `config/simple_silky_touch.properties`. The file is created with all features enabled on first launch.
 
-The toggles control this mod's custom harvesting hooks and its mutable block hardness/tool-property overrides. The resource tag and loot-table data shipped by the mod remains installed while the mod is loaded.
+The toggles control this mod's custom harvesting hooks and its mutable block hardness/tool-property overrides. The resource tag and loot-table data shipped by the mod remains installed while the mod is loaded. For multiplayer, harvesting is evaluated by the logical server. Singleplayer settings apply to the integrated server; on a dedicated server, edit the server's own config file because changing a client-side Mod Menu setting does not change a remote server's configuration.
 
 ## Build
 
