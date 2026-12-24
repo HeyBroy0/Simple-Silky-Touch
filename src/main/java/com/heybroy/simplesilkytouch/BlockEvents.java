@@ -39,11 +39,9 @@ import net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerStateData
 import net.minecraft.world.level.block.entity.vault.VaultBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
-import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.world.phys.BlockHitResult;
 
-import java.util.Map;
 import java.util.Optional;
 
 public final class BlockEvents {
@@ -95,7 +93,7 @@ public final class BlockEvents {
             if (blockEntity instanceof VaultBlockEntity vault) {
                 vaultItem.set(
                     net.minecraft.core.component.DataComponents.BLOCK_ENTITY_DATA,
-                    CustomData.of(vault.saveCustomOnly(level.registryAccess()))
+                    TypedEntityData.of(vault.getType(), vault.saveCustomOnly(level.registryAccess()))
                 );
             }
             CompoundTag extra = new CompoundTag();
@@ -269,12 +267,13 @@ public final class BlockEvents {
     }
 
     private static int flowerCount(BlockState state) {
-        for (Map.Entry<Property<?>, Comparable<?>> entry : state.getValues().entrySet()) {
-            if (entry.getKey().getName().equals("flower_amount") && entry.getValue() instanceof Integer amount) {
-                return Math.max(1, amount);
-            }
-        }
-        return 1;
+        return state.getValues()
+            .filter(value -> value.property().getName().equals("flower_amount"))
+            .map(value -> value.value())
+            .filter(Integer.class::isInstance)
+            .map(Integer.class::cast)
+            .findFirst()
+            .orElse(1);
     }
 
     private static Block infestedHost(Block block) {
