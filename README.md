@@ -37,6 +37,8 @@ Each registered module gets an independent enable switch. The registry persists 
 
 The built-in implementation is split into a harvest-rules module and a spawner-egg interaction module. Shared drop, entity-data, and block-state operations live in `HarvestSupport`.
 
+For multiplayer, harvesting is evaluated by the logical server. Singleplayer settings apply to the integrated server; on a dedicated server, edit the server's own config file because changing a client-side Mod Menu setting does not change a remote server's configuration.
+
 ## Build
 
 Install JDK 25 and Gradle 9.6, then run:
